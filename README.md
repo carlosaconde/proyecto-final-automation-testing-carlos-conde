@@ -1,90 +1,59 @@
-# pre-entrega-automation-testing-carlosconde# 🧪 Proyecto de QA Automation - Sauce Demo
+# Proyecto de Talento Tech
 
-Proyecto de automatización de pruebas para practicar y familiarizarse con Selenium WebDriver y pytest, utilizando el sitio de pruebas [Sauce Demo](https://www.saucedemo.com/).
+## Proposito del proyecto
+Este proyecto tiene como objetivo automatizar pruebas de UI y de API para el sitio **SauceDemo**, aplicando practicas como Page Object Model, manejo de datos externos, generacion de reportes HTML, logging y captura automatica de pantalla.
 
-## 📋 Descripción
+## Tecnologias utilizadas
+- Python 3.x
+- Pytest
+- Selenium WebDriver
+- Logging
+- Faker
+- CSV / JSON
+- Request
 
-Este proyecto tiene como propósito:
+## Reportes y Logs
 
-- Familiarizarse con las pruebas de automatización web
-- Aprender a seleccionar e interactuar con elementos del DOM
-- Practicar el uso de Selenium WebDriver
-- Generar reportes HTML de las pruebas ejecutadas
+El proyecto genera tres tipos principales de resultados durante la ejecucion de las prubas: **reporte HTML**, **capturas de pantalla**, **archivo de log**
 
-## 🛠️ Tecnologías Utilizadas
+### Reporte HTML
+Se genera un reporte HTML detallado con el nombre de ```reporte.hmtl``` en la **carpeta raiz** del proyecto
 
-- **Python** - Lenguaje de programación
-- **Selenium** - Framework para automatización de navegadores web
-- **WebDriver** - Controlador para interactuar con el navegador
-- **pytest** - Framework de testing
-- **pytest-html** - Plugin para generar reportes HTML
+### Logs de ejecución
+Tambien se genera un log con informacion detallada de toda la ejecución de las pruebas en la siguiente ubicacion: ```logs/suite.log```
 
-## 📦 Instalación
+### Capturas de pantalla
 
-### Prerrequisitos
+Se realizan capturas de pantalla por cada test que haya fallado y se encuentran en la siguiente ubicacion: ```reports/imgs/```
 
-- Python 3.8 o superior instalado
-- Google Chrome instalado (o el navegador de tu preferencia)
-
-### Instalar Dependencias
-
-```bash
-pip install selenium
-pip install pytest
-pip install pytest-html
-pip install webdriver-manager
-```
-
-## 📁 Estructura del Proyecto
-
-```
-proyecto-qa-automation/
-├── tests/
-│   ├── conftest.py          # Configuración de fixtures
-│   ├── test_login.py        # Pruebas de login
-│   ├── test_inventory.py    # Pruebas de inventario
-│   └── test_cart.py         # Pruebas del carrito
-├── utils/
-│   └── login.py             # Funciones auxiliares
-├── run_test.py              # Script para ejecutar las pruebas
-└── README.md
-```
-
-## 🚀 Ejecución de Pruebas
-
-### Ejecutar todas las pruebas
+## Ejuctar todas las pruebas
+Para iniciar la ejecucion de las pruebas debes ejecutar la siguiente linea:
 
 ```bash
-python run_test.py
+python -m run_test.py
 ```
 
-## 📊 Reportes
+## ¿Como interpretar los reportes?
+- Al ejecutar `run_test.py`, se genera un archivo HTML en la carpeta raiz.
+- El reporte incluye:
+    - Lista completa de test ejecutados
+    - El estado de cada prueba
+    - La duracion de cada test
+    - Las capturas de pantalla para pruebas fallidas
 
-Después de ejecutar las pruebas, se generará un archivo `report.html` en la raíz del proyecto con los resultados detallados de todas las pruebas ejecutadas.
+## Pruebas incluidas
+- Login exitoso y fallido
+- Login exitoso y fallido usando faker
+- Comportamiento de la pagina de inventario
+- Comportamiento de la pagina del carrito
+- API (Reqres): GET users, POST create user, DELETE user, validaciones de codigos HTTP, validaciones de estructura JSON
 
-Para visualizar el reporte:
+## Manejo de datos de prueba
+- En la carpeta `datos` se incluyen archivos como:
+    - `login.csv` -> datos de usuarios validos o invalidos
+    - `productos.json` -> datos de productos para validacion
 
-1. Abrir el archivo `report.html` en tu navegador
-2. Revisar los resultados, tiempos de ejecución y capturas de errores
+### Conclusion
+Este proyecto ofrece una estructura organizada y escalable para automatizar pruebas de API utilizando Python y Pytest. Incluye un flujo simple de ejeucion mediante `run_test.py`, generacion automatica de reporte HTML facilitando el analisis de las pruebas.
 
-## 🔑 Credenciales de Prueba
-
-Para el sitio [Sauce Demo](https://www.saucedemo.com/):
-
-- **Usuario:** `standard_user`
-- **Contraseña:** `secret_sauce`
-
-## 📝 Casos de Prueba Incluidos
-
-- ✅ Login exitoso
-- ✅ Visualización del inventario de productos
-- ✅ Agregar productos al carrito
-- ✅ Navegación al carrito de compras
-
-## 🤝 Contribuciones
-
-Este es un proyecto de práctica personal. Siéntete libre de hacer fork y adaptarlo a tus necesidades.
-
-## 📄 Licencia
-
-Este proyecto es de uso educativo y de práctica.
+La arquitectura del proyecto esta pensada para agregar nuevos casos de prueba y configuraciones sin modificar el nucleo del proyecto, manteniendo buenas practicas y permitiendo su escalabilidad en el tiempo.
